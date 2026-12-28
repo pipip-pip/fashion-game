@@ -1,5 +1,5 @@
 /*
-  Thread Empire: screens and input
+  Prêtty: screens and input
   ================================
   Rendering rebuilds each region from the state with template strings. A click
   is routed by its data-act attribute to a function in ACTIONS. Focus is restored
@@ -79,7 +79,7 @@
 
   /* --------------------------------------------------------------- header */
   function brandHTML() {
-    return `${W.logo()}<div><div class="title">Thread Empire</div><div class="lvl">${esc(R.level(state).name)}</div></div>`;
+    return `${W.logo()}<div><div class="title">Prêtty</div><div class="lvl">${esc(R.level(state).name)}</div></div>`;
   }
   function statsHTML() {
     const tr = R.trend(state);

@@ -1,5 +1,5 @@
 /*
-  Thread Empire: game state, save and load
+  Prêtty: game state, save and load
   ========================================
   The whole game is one plain object, saved as JSON in localStorage.
   Every storage call is wrapped in try/catch, so the game still runs when

@@ -1,5 +1,5 @@
 /*
-  Thread Empire: rules
+  Prêtty: rules
   ====================
   Pricing, style scoring, shoppers and the daily cycle. This file never touches
   the page, so it also runs in Node (see tools/simulate.js).

@@ -1,5 +1,5 @@
 /*
-  Thread Empire: content and balance
+  Prêtty: content and balance
   ==================================
   All the game's content and numbers live in this file. To add a fabric, colour,
   print or trim, copy an entry in TE_DATA.options and change it. No other file
@@ -258,7 +258,7 @@ var TE_DATA = {
 
   /* -------------------------------------------------------------- tutorial */
   tutorial: [
-    { screen: 'thrift', title: 'Welcome to Thread Empire',
+    { screen: 'thrift', title: 'Welcome to Prêtty',
       text: 'You have a market stall, a sewing machine, $60 and 8 hours a day. Turn thrifted clothes into pieces people love, and grow from a stall into a fashion house.' },
     { screen: 'thrift', title: 'The thrift rail',
       text: 'Six new pieces arrive every morning. Inspect one (1 hour) to learn if it is common, vintage or rare designer. You can haggle once per piece: often 25% off, sometimes the seller raises the price.' },

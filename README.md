@@ -1,4 +1,4 @@
-# Thread Empire
+# Prêtty
 
 A single-player browser game about building a fashion business. You start with a market stall, a sewing machine and $60, and grow it into a fashion house.
 

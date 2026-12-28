@@ -1,5 +1,5 @@
 /*
-  Thread Empire: SVG drawing
+  Prêtty: SVG drawing
   ==========================
   TE_Draw.garment(g, { mode: 'form' | 'hanger', cls }) returns an SVG string.
 
