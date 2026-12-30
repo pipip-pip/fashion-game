@@ -1,6 +1,6 @@
 # Prêtty
 
-A single-player browser game about building a fashion business. You start with a market stall, a sewing machine and $60, and grow it into a fashion house.
+A single-player browser game about building a fashion business. You start with a market stall, a sewing machine and £60, and grow it into a fashion house.
 
 **Loop:** thrift a piece → repair or redesign it in the studio → price it and hang it in the shop → open the shop to end the day → grow.
 
@@ -36,8 +36,8 @@ Everything players can choose lives in `TE_DATA.options`. Every option has the s
 | `id` | Unique key, saved in save files. Don't rename one that's already in use. |
 | `name` | Label in the game |
 | `style` | Points toward `classic`, `romantic`, `street`, `bold`, e.g. `{ bold: 2, street: 1 }` |
-| `cost` | $ to change a piece to this option in the studio (prints and trims also add it when sewing) |
-| `value` | $ added to a piece's base value |
+| `cost` | £ to change a piece to this option in the studio (prints and trims also add it when sewing) |
+| `value` | £ added to a piece's base value |
 | `unlock` | Shop level index that unlocks it: 0 Market stall, 1 Corner shop, 2 Boutique, 3 Fashion house. Leave it out to have it from the start |
 | `weight` | How often thrifted pieces have it (0 = never) |
 
@@ -71,7 +71,7 @@ Trims and prints need a `draw` key that reuses one of the existing drawings, so 
 { id: 'pinstripe', name: 'Pinstripe', draw: 'stripes', style: { classic: 3 }, cost: 6, value: 4, unlock: 1 },
 ```
 
-Trim drawings: `none`, `buttons`, `lace`, `patches`, `beads`, `fringe`.
+Trim drawings: `none`, `buttons`, `lace`, `patches`, `beads`, `fringe`, `belt`, `sash` (belt and sash sit at the garment's waist).
 Print drawings: `none`, `stripes`, `dots`, `check`, `floral`, `custom`.
 
 Necklines, sleeves, lengths and fits change the garment's outline in `draw.js`, so new ones need drawing code. Their names, styles, costs and unlocks are still edited in `data.js`.
@@ -115,7 +115,7 @@ It plays a **sensible** bot (inspects, haggles, repairs, redesigns toward the tr
 
 ## Rules in brief
 
-* **Thrift:** 6 random pieces each day; you start with $60 and 8 hours a day. Inspecting (1h) shows the rarity; buying also shows it. You can haggle once per piece: 55% chance of 25% off, otherwise the price rises 10%.
+* **Thrift:** 6 random pieces each day; you start with £60 and 8 hours a day. Inspecting (1h) shows the rarity; buying also shows it. You can haggle once per piece: 55% chance of 25% off, otherwise the price rises 10%.
 * **Studio:** repairing a flaw costs money and 1h; a redesign costs the sum of the changed options and 1h. Taking a piece apart gives cloth; sewing an original uses cloth, money and 2h. Each altered property on a vintage or designer piece removes 40% of its collector premium. Repairs don't, and restoring the original design brings it back.
 * **Value:** base × style focus (pieces with one clear style are worth more) × flaws × collector premium × trend × handmade bonus.
 * **Shoppers:** each one compares their wanted styles with every piece on the rail. They buy the best match they can afford and think is worth the price. Otherwise they say why not.

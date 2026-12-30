@@ -268,15 +268,15 @@ var TE_Rules = (function () {
     it.haggled = true;
     if (rng() < B.haggleChance) {
       it.price = Math.max(1, Math.round(it.price * (1 - B.haggleDiscount)));
-      return ok('Deal! The price drops to $' + it.price + '.', { success: true });
+      return ok('Deal! The price drops to £' + it.price + '.', { success: true });
     }
     it.price = Math.ceil(it.price * (1 + B.haggleRaise));
-    return { ok: false, success: false, msg: 'The seller is offended. The price goes up to $' + it.price + '.' };
+    return { ok: false, success: false, msg: 'The seller is offended. The price goes up to £' + it.price + '.' };
   }
   function buy(state, i) {
     const it = state.thrift[i];
     if (!it) return fail('That piece is gone.');
-    if (state.money < it.price) return fail('You need $' + it.price + ' for that.');
+    if (state.money < it.price) return fail('You need £' + it.price + ' for that.');
     spend(state, it.price);
     it.g.paid = it.price;
     it.g.rarityKnown = true;
@@ -289,7 +289,7 @@ var TE_Rules = (function () {
     const f = opt('fabric', fabricId);
     if (!f) return fail('Unknown fabric.');
     if (!isUnlocked(f, state)) return fail(f.name + ' unlocks at the ' + unlockText(f) + '.');
-    if (state.money < f.clothPrice) return fail('You need $' + f.clothPrice + '.');
+    if (state.money < f.clothPrice) return fail('You need £' + f.clothPrice + '.');
     spend(state, f.clothPrice);
     state.cloth[f.id] = (state.cloth[f.id] || 0) + 1;
     return ok('Bought 1 unit of ' + f.name.toLowerCase() + '.');
@@ -310,7 +310,7 @@ var TE_Rules = (function () {
     if (!fl) return fail('Nothing to repair there.');
     const d = flaw(fl.id);
     if (state.hours < B.repairHours) return fail('Not enough hours left today.');
-    if (state.money < d.repairCost) return fail('You need $' + d.repairCost + ' for that repair.');
+    if (state.money < d.repairCost) return fail('You need £' + d.repairCost + ' for that repair.');
     state.hours -= B.repairHours;
     spend(state, d.repairCost);
     f.g.flaws.splice(idx, 1);
@@ -348,7 +348,7 @@ var TE_Rules = (function () {
     const problem = designProblem(draft, state, q.items.map(x => x.prop));
     if (problem) return fail(problem);
     if (state.hours < q.hours) return fail('Not enough hours left today.');
-    if (state.money < q.money) return fail('You need $' + q.money + ' for these changes.');
+    if (state.money < q.money) return fail('You need £' + q.money + ' for these changes.');
     DESIGN_PROPS.forEach(p => { if (applies(f.g.type, p)) f.g[p] = draft[p]; });
     f.g.customPrint = draft.customPrint.slice();
     state.hours -= q.hours;
@@ -384,7 +384,7 @@ var TE_Rules = (function () {
     if (problem) return fail(problem);
     if ((state.cloth[d.fabric] || 0) < q.cloth) return fail('You need ' + q.cloth + ' units of ' + fab.name.toLowerCase() + ' cloth.');
     if (state.hours < q.hours) return fail('Sewing takes ' + q.hours + ' hours.');
-    if (state.money < q.money) return fail('You need $' + q.money + ' for thread and trims.');
+    if (state.money < q.money) return fail('You need £' + q.money + ' for thread and trims.');
     state.cloth[d.fabric] -= q.cloth;
     state.hours -= q.hours;
     spend(state, q.money);
@@ -498,13 +498,13 @@ var TE_Rules = (function () {
       const flawed = best.g.flaws.length > 0;
       let rep = best.m >= B.goodMatch ? B.rep.goodSale : B.rep.sale;
       if (flawed) rep += B.rep.flawedSale;
-      const vars = { price: '$' + best.price, flaw: flawed ? flaw(best.g.flaws[0].id).name.toLowerCase() : '' };
+      const vars = { price: '£' + best.price, flaw: flawed ? flaw(best.g.flaws[0].id).name.toLowerCase() : '' };
       const kind = flawed ? 'boughtFlaw' : best.m >= B.goodMatch ? 'bought' : 'boughtOk';
       return { kind: 'sale', g: best.g, price: best.price, match: best.m, quote: quote(rng, kind, vars), rep };
     }
     if (cands.length) {
       const best = cands.reduce((a, b) => (b.m > a.m ? b : a));
-      const vars = { price: '$' + best.price };
+      const vars = { price: '£' + best.price };
       const rep = best.price > best.wtp * B.gougeRatio ? B.rep.gouged : 0;
       if (best.price > sh.budget) return { kind: 'budget', g: best.g, quote: quote(rng, best.m >= B.goodMatch ? 'tooMuch' : 'overBudget', vars), rep };
       return { kind: 'value', g: best.g, quote: quote(rng, 'notWorth', vars), rep };

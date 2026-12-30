@@ -108,7 +108,7 @@ function run(seed, bot, log) {
     out.minMoney = Math.min(out.minMoney, s.money);
     if (s.level > lv) out.levelDay[s.level] = d;
     out.days.push({ d, money: s.money, rep: s.reputation, level: s.level, sold: r.sales.length, shoppers: r.lines.length, profit: r.profit });
-    if (log) console.log(`day ${String(d).padStart(2)}  $${String(s.money).padStart(5)}  rep ${String(s.reputation).padStart(3)}  ${D.levels[s.level].name.padEnd(13)} sold ${r.sales.length}/${r.lines.length}  profit ${String(r.profit).padStart(4)}  ${r.events.map(e => e.kind).join(',')}`);
+    if (log) console.log(`day ${String(d).padStart(2)}  £${String(s.money).padStart(5)}  rep ${String(s.reputation).padStart(3)}  ${D.levels[s.level].name.padEnd(13)} sold ${r.sales.length}/${r.lines.length}  profit ${String(r.profit).padStart(4)}  ${r.events.map(e => e.kind).join(',')}`);
   }
   out.final = s;
   return out;
@@ -123,7 +123,7 @@ if (process.argv.includes('--stalled')) {
     if (r.final.level === 0) {
       console.log(`Stalled run, seed ${1000 + i}`);
       const again = run(1000 + i, 'sensible', true).final;
-      console.log('rail:', again.shopRail.map(g => `${g.name} $${g.price} (worth ${R.value(g, again)})`).join('; '));
+      console.log('rail:', again.shopRail.map(g => `${g.name} £${g.price} (worth ${R.value(g, again)})`).join('; '));
       console.log('stock:', again.stock.length);
       break;
     }

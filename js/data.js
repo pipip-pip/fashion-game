@@ -9,8 +9,8 @@
     id      unique key, also used in save files (don't rename one that's in use)
     name    label shown in the game
     style   points this option adds to the four styles: classic, romantic, street, bold
-    cost    $ it costs to change a piece to this option in the studio
-    value   $ it adds to a piece's base value
+    cost    £ it costs to change a piece to this option in the studio
+    value   £ it adds to a piece's base value
     unlock  shop level index (0 = Market stall, 1 = Corner shop, 2 = Boutique, 3 = Fashion house)
             or an object such as { level: 2, era: "roaring20s" } (eras are prepared for later)
     weight  how often thrifted pieces have this option (0 = never)
@@ -150,6 +150,8 @@ var TE_DATA = {
       { id: 'blush',   name: 'Blush',   hex: '#f0b5bf', style: { romantic: 3 },             cost: 5 },
       { id: 'cobalt',  name: 'Cobalt',  hex: '#2a57c6', style: { bold: 2, street: 1 },      cost: 5 },
       { id: 'rust',    name: 'Rust',    hex: '#b5562a', style: { street: 2 },               cost: 5 },
+      { id: 'chocolate', name: 'Chocolate', hex: '#4a2e22', style: { classic: 2, romantic: 1 }, cost: 5 },
+      { id: 'camel',   name: 'Camel',   hex: '#b88a5c', style: { classic: 2, street: 1 },   cost: 5 },
       { id: 'emerald', name: 'Emerald', hex: '#1d8659', style: { bold: 1, classic: 1 },     cost: 6, unlock: 1 },
       { id: 'plum',    name: 'Plum',    hex: '#6b2e5c', style: { romantic: 1, bold: 1 },    cost: 6, unlock: 1 },
       { id: 'lilac',   name: 'Lilac',   hex: '#b8a2db', style: { romantic: 2 },             cost: 6, unlock: 2, weight: 0.6 },
@@ -165,11 +167,13 @@ var TE_DATA = {
       { id: 'floral',  name: 'Floral',  draw: 'floral',  style: { romantic: 3 },            cost: 7, value: 5, weight: 1, unlock: 2 },
       { id: 'custom',  name: 'My print', draw: 'custom', style: { bold: 3 },                cost: 7, value: 5, weight: 0 }
     ],
-    // draw: none | buttons | lace | patches | beads | fringe
+    // draw: none | buttons | lace | patches | beads | fringe | belt | sash
     trim: [
       { id: 'none',    name: 'None',    draw: 'none',    style: {},                         cost: 1, weight: 6 },
       { id: 'buttons', name: 'Buttons', draw: 'buttons', style: { classic: 2 },             cost: 3, value: 4, weight: 2 },
       { id: 'patches', name: 'Patches', draw: 'patches', style: { street: 3 },              cost: 4, value: 5, weight: 1 },
+      { id: 'belt',    name: 'Belt',    draw: 'belt',    style: { classic: 2, bold: 1 },    cost: 4, value: 5, weight: 1, unlock: 1 },
+      { id: 'sash',    name: 'Sash tie', draw: 'sash',   style: { romantic: 2, classic: 1 }, cost: 5, value: 6, weight: 0.8, unlock: 1 },
       { id: 'lace',    name: 'Lace',    draw: 'lace',    style: { romantic: 3 },            cost: 6, value: 8, weight: 1, unlock: 1 },
       { id: 'beads',   name: 'Beads',   draw: 'beads',   style: { bold: 2, romantic: 1 },   cost: 8, value: 11, weight: 0.5, unlock: 2 },
       { id: 'fringe',  name: 'Fringe',  draw: 'fringe',  style: { bold: 3, street: 1 },     cost: 7, value: 10, weight: 0.5, unlock: 3 }
@@ -193,7 +197,7 @@ var TE_DATA = {
   ],
 
   /* ------------------------------------------------------------- customers */
-  // wants: style weights. budget: $ range before the shop level's budgetMult.
+  // wants: style weights. budget: £ range before the shop level's budgetMult.
   // types: garments they like a little more. minLevel: first shop level they visit.
   customers: [
     { id: 'student',    name: 'Student',          wants: { street: 3, bold: 1 },               budget: [15, 40],  types: ['top', 'trousers', 'jacket'], weight: 3 },
@@ -221,7 +225,7 @@ var TE_DATA = {
     { id: 'garden-party', name: 'Garden Party',   style: 'romantic', tags: { print: ['floral', 'dots'], color: ['blush', 'sage'], sleeves: ['puff'] }, text: 'Soft colours, florals and puff sleeves.' },
     { id: 'power-dress',  name: 'Power Dressing', style: 'classic',  tags: { type: ['jacket', 'trousers'], fabric: ['wool'], color: ['navy', 'black'] }, text: 'Sharp jackets and trousers in dark colours.' },
     { id: 'colour-riot',  name: 'Colour Riot',    style: 'bold',     tags: { color: ['red', 'cobalt', 'mustard'], print: ['stripes', 'custom'] }, text: 'Loud colours and your own prints.' },
-    { id: 'quiet-lux',    name: 'Quiet Luxury',   style: 'classic',  tags: { fabric: ['silk', 'linen', 'wool'], color: ['cream', 'chalk', 'navy'], print: ['none'] }, text: 'Plain, good fabrics in calm colours.' },
+    { id: 'quiet-lux',    name: 'Quiet Luxury',   style: 'classic',  tags: { fabric: ['silk', 'linen', 'wool'], color: ['cream', 'chalk', 'navy', 'camel', 'chocolate'], print: ['none'] }, text: 'Plain, good fabrics in calm colours.' },
     { id: 'festival',     name: 'Festival Season', style: 'bold',    tags: { trim: ['fringe', 'beads'], length: ['short'] },            text: 'Short hems, fringe and beads.' },
     { id: 'skate-park',   name: 'Skate Park',     style: 'street',   tags: { fit: ['oversized'], type: ['trousers', 'top'] },             text: 'Baggy tops and trousers.' },
     { id: 'moonlight',    name: 'Moonlight Ball', style: 'romantic', tags: { fabric: ['velvet', 'silk'], length: ['long'], type: ['dress'] }, text: 'Long dresses in rich fabrics.' }
@@ -259,7 +263,7 @@ var TE_DATA = {
   /* -------------------------------------------------------------- tutorial */
   tutorial: [
     { screen: 'thrift', title: 'Welcome to Prêtty',
-      text: 'You have a market stall, a sewing machine, $60 and 8 hours a day. Turn thrifted clothes into pieces people love, and grow from a stall into a fashion house.' },
+      text: 'You have a market stall, a sewing machine, £60 and 8 hours a day. Turn thrifted clothes into pieces people love, and grow from a stall into a fashion house.' },
     { screen: 'thrift', title: 'The thrift rail',
       text: 'Six new pieces arrive every morning. Inspect one (1 hour) to learn if it is common, vintage or rare designer. You can haggle once per piece: often 25% off, sometimes the seller raises the price.' },
     { screen: 'studio', title: 'The design studio',
